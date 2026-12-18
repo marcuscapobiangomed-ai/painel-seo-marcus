@@ -202,12 +202,22 @@
     }
     .kpi-meta {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
       font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #f0f0eb;
+    }
+    .kpi-compare {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-compare strong {
+      color: var(--text);
     }
     .badge {
       display: inline-flex;
@@ -473,8 +483,8 @@
       <p class="subtitle">Mais páginas no Google, menos páginas quebradas e menos desistências rápidas</p>
       <div class="chart-wrap"><svg class="chart" id="chartHealth" viewBox="0 0 560 220"></svg></div>
       <div class="legend">
-        <span><i class="legend-dot" style="background:#1e7a34;"></i>Páginas no Google</span>
-        <span><i class="legend-dot" style="background:#b42318;"></i>Links quebrados (404)</span>
+        <span><i class="legend-dot" style="background:#1e7a34;"></i>Páginas visíveis no Google</span>
+        <span><i class="legend-dot" style="background:#b42318;"></i>URLs antigas em revalidação (já corrigidas)</span>
         <span><i class="legend-dot" style="background:#d97706;"></i>Desistência rápida (%)</span>
       </div>
     </div>
@@ -695,16 +705,18 @@
       .sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label));
   }
 
-  function formatDelta(cur, prev, { lowerIsBetter = false, suffix = '' } = {}) {
+  function formatDelta(cur, prev, { lowerIsBetter = false, suffix = '', unit = '', decimals = 0 } = {}) {
     if (prev === undefined || prev === null || isNaN(prev)) return { cls: 'badge-neutral', text: '—' };
-    const diff = +(cur - prev).toFixed(2);
-    if (diff === 0) return { cls: 'badge-neutral', text: 'Estável' };
+    const diff = +(cur - prev).toFixed(decimals);
+    if (diff === 0) return { cls: 'badge-neutral', text: 'Sem alteração' };
     const good = lowerIsBetter ? diff < 0 : diff > 0;
     const arrow = diff > 0 ? '▲' : '▼';
-    const pct = prev > 0 ? ` (${diff > 0 ? '+' : ''}${((diff / prev) * 100).toFixed(0)}%)` : '';
+    const numStr = Math.abs(diff).toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const sign = diff > 0 ? '+' : '-';
+    const pct = prev > 0 ? ` (${sign}${Math.abs(((diff / prev) * 100)).toFixed(0)}%)` : '';
     return {
       cls: good ? 'badge-up' : 'badge-down',
-      text: `${arrow} ${diff > 0 ? '+' : ''}${diff}${suffix}${pct}`
+      text: `${arrow} ${sign}${numStr}${unit || suffix}${pct}`
     };
   }
 
@@ -728,63 +740,66 @@
 
   function renderKPIs(cur, prev) {
     const grid = document.getElementById('kpiGrid');
-    const speedLabel = cur.lcpMs <= 1200 ? `${(cur.lcpMs / 1000).toFixed(1).replace('.', ',')} s (Rápido)` : `${(cur.lcpMs / 1000).toFixed(1).replace('.', ',')} s`;
+    const fmtSec = (ms) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`;
+    const speedDelta = formatDelta((cur.lcpMs || 0) / 1000, (prev?.lcpMs || 0) / 1000, { lowerIsBetter: true, unit: ' s', decimals: 1 });
     const cards = [
       {
         label: 'Aparições no Google',
-        help: 'Quantas vezes nossos artigos apareceram em pesquisas no Google',
+        help: 'Quantas vezes o blog apareceu em pesquisas no Google',
         value: (cur.gscImp || 0).toLocaleString('pt-BR'),
         delta: formatDelta(cur.gscImp, prev?.gscImp),
-        sub: `Antes: ${(prev?.gscImp ?? 0).toLocaleString('pt-BR')}`
+        compare: `Antes: ${(prev?.gscImp ?? 0).toLocaleString('pt-BR')} → Agora: <strong>${(cur.gscImp || 0).toLocaleString('pt-BR')}</strong>`
       },
       {
         label: 'Recomendações em IAs',
-        help: 'Quantas vezes o Copilot/Bing citou o blog em respostas de IA',
+        help: 'Citações do blog em respostas do Copilot / Bing',
         value: (cur.aiCitations || 0).toLocaleString('pt-BR'),
-        delta: cur.aiCitations > (prev?.aiCitations || 0) ? { cls: 'badge-up', text: '▲ Novo resultado!' } : formatDelta(cur.aiCitations, prev?.aiCitations),
-        sub: `Buscas no Bing: ${cur.bingImp || 0}`
+        delta: cur.aiCitations > 0 && (prev?.aiCitations || 0) === 0
+          ? { cls: 'badge-up', text: `▲ +${cur.aiCitations} (novidade!)` }
+          : formatDelta(cur.aiCitations, prev?.aiCitations),
+        compare: `Antes: ${prev?.aiCitations ?? 0} → Agora: <strong>${cur.aiCitations || 0}</strong> · Bing: ${cur.bingImp || 0} aparições`
       },
       {
         label: 'Páginas visíveis no Google',
-        help: 'Total de páginas do blog que o Google já consegue mostrar',
+        help: 'Páginas que o Google já indexou e mostra nas buscas',
         value: (cur.indexed || 0).toLocaleString('pt-BR'),
         delta: formatDelta(cur.indexed, prev?.indexed),
-        sub: `Links quebrados: ${cur.errors404 ?? 0}`
+        compare: `Antes: ${prev?.indexed ?? 0} → Agora: <strong>${cur.indexed || 0}</strong>`
       },
       {
         label: 'Cliques vindos do Google',
         help: 'Pessoas que pesquisaram no Google e entraram no blog',
         value: (cur.gscClicks || 0).toLocaleString('pt-BR'),
         delta: formatDelta(cur.gscClicks, prev?.gscClicks),
-        sub: `Posição média: ${String(cur.gscPos || '—').replace('.', ',')}º`
+        compare: `Antes: ${prev?.gscClicks ?? 0} → Agora: <strong>${cur.gscClicks || 0}</strong> · Pos. média: ${String(cur.gscPos || '—').replace('.', ',')}º`
       },
       {
         label: 'Desistência rápida',
-        help: 'Quem entrou e voltou logo em seguida (quanto menor, melhor)',
+        help: 'Visitantes que entraram e saíram logo (menor é melhor)',
         value: `${(cur.quickBacks ?? 0).toFixed(1).replace('.', ',')}%`,
-        delta: formatDelta(cur.quickBacks, prev?.quickBacks, { lowerIsBetter: true, suffix: '%' }),
-        sub: `Antes: ${(prev?.quickBacks ?? 0).toFixed(1).replace('.', ',')}%`
+        delta: formatDelta(cur.quickBacks, prev?.quickBacks, { lowerIsBetter: true, unit: ' p.p.', decimals: 1 }),
+        compare: `Antes: ${(prev?.quickBacks ?? 0).toFixed(1).replace('.', ',')}% → Agora: <strong>${(cur.quickBacks ?? 0).toFixed(1).replace('.', ',')}%</strong>`
       },
       {
         label: 'Velocidade de abertura',
-        help: 'Tempo até o conteúdo principal aparecer na tela',
-        value: speedLabel,
-        delta: formatDelta(cur.lcpMs, prev?.lcpMs, { lowerIsBetter: true, suffix: ' ms' }),
-        sub: 'Excelente (< 2,5 s)'
+        help: 'Tempo até a tela principal abrir (ideal: abaixo de 2,5 s)',
+        value: fmtSec(cur.lcpMs || 0),
+        delta: speedDelta,
+        compare: `Antes: ${fmtSec(prev?.lcpMs || 0)} → Agora: <strong>${fmtSec(cur.lcpMs || 0)}</strong>`
       },
       {
         label: 'Artigos no ar',
         help: 'Guias e comparativos publicados com fotos reais da loja',
         value: (cur.articles || 0).toLocaleString('pt-BR'),
         delta: formatDelta(cur.articles, prev?.articles),
-        sub: `Antes: ${prev?.articles ?? 0}`
+        compare: `Antes: ${prev?.articles ?? 0} → Agora: <strong>${cur.articles || 0}</strong>`
       },
       {
         label: 'Lançamentos 2026/27 na vitrine',
-        help: 'Bikes verificadas e ativas direto na thebikershop.com.br',
+        help: 'Bikes ativas com preços conferidos na loja oficial (18/12)',
         value: (cur.catalogBikes || 0).toLocaleString('pt-BR'),
         delta: formatDelta(cur.catalogBikes, prev?.catalogBikes),
-        sub: 'Preços conferidos em 18/12'
+        compare: `Antes: ${prev?.catalogBikes ?? 0} → Agora: <strong>${cur.catalogBikes || 0}</strong>`
       }
     ];
 
@@ -795,7 +810,7 @@
         <div class="kpi-value">${c.value}</div>
         <div class="kpi-meta">
           <span class="badge ${c.delta.cls}">${c.delta.text}</span>
-          <span>${c.sub}</span>
+          <span class="kpi-compare">${c.compare}</span>
         </div>
       </div>
     `).join('');
@@ -891,7 +906,7 @@
       ]);
       drawBarChart('chartHealth', labels, [
         { name: 'Páginas no Google', color: '#1e7a34', values: list.map((d) => d.indexed) },
-        { name: 'Links quebrados', color: '#b42318', values: list.map((d) => d.errors404) },
+        { name: 'URLs antigas em revalidação', color: '#b42318', values: list.map((d) => d.errors404) },
         { name: 'Desistência (%)', color: '#d97706', values: list.map((d) => Math.round(d.quickBacks)) }
       ]);
     }
