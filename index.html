@@ -620,7 +620,7 @@
 
 <script>
 (function () {
-  const STORAGE_KEY = 'thebiker_metrics_dashboard_v1';
+  const STORAGE_KEY = 'thebiker_metrics_dashboard_v2';
 
   // Dados reais coletados nas auditorias de 13/12 a 18/12/2026
   const DEFAULT_DATA = [
@@ -710,7 +710,7 @@
     },
     {
       date: '2026-12-13',
-      label: 'Sem 50 (até 13/12)',
+      label: 'Semana anterior (até 13/12)',
       type: 'weekly',
       gscClicks: 0,
       gscImp: 180,
@@ -730,29 +730,8 @@
       notes: 'Antes do deploy de P0/P1 e IndexNow.'
     },
     {
-      date: '2026-12-16',
-      label: 'Sem 51a (16/12)',
-      type: 'weekly',
-      gscClicks: 0,
-      gscImp: 210,
-      gscPos: 9.7,
-      indexed: 12,
-      errors404: 9,
-      bingClicks: 0,
-      bingImp: 15,
-      aiCitations: 0,
-      storeClicks: 0,
-      claritySessions: 17,
-      deadClicks: 11.76,
-      quickBacks: 23.53,
-      articles: 23,
-      catalogBikes: 11,
-      lcpMs: 796,
-      notes: 'Primeiras impressões no Bing + queda de Dead Clicks para 11,76%.'
-    },
-    {
       date: '2026-12-18',
-      label: 'Sem 51b (18/12)',
+      label: 'Semana atual (14–18/12)',
       type: 'weekly',
       gscClicks: 0,
       gscImp: 238,
