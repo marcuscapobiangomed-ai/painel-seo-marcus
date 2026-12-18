@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel SEO do Marcus — TheBiker Blog</title>
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --card: #ffffff;
+      --text: #141414;
+      --muted: #5f6368;
+      --border: #e3e3de;
+      --accent: #c80000;
+      --accent-dark: #990000;
+      --green: #1e7a34;
+      --green-bg: #e9f6ec;
+      --red: #b42318;
+      --red-bg: #fdeceb;
+      --blue: #175cd3;
+      --blue-bg: #eff4ff;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: #141414;
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .brand h1 span { color: #ff3b30; }
+    .brand p {
+      font-size: 0.84rem;
+      color: #c8c8c8;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: #e7e7e2;
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 15px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: #141414; }
+    .btn-dark {
+      background: #2b2b2b;
+      color: #ffffff;
+      border: 1px solid #444;
+    }
+    .btn-dark:hover { background: #3b3b3b; }
+
+    .compare-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .compare-bar strong { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    .compare-bar select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .kpi-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-up { background: var(--green-bg); color: var(--green); }
+    .badge-down { background: var(--red-bg); color: var(--red); }
+    .badge-neutral { background: #efefe9; color: var(--muted); }
+    .badge-info { background: var(--blue-bg); color: var(--blue); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .panel h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .panel .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg.chart {
+      width: 100%;
+      height: 220px;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      background: #fafaf7;
+    }
+    tr:hover td { background: #fbfbf9; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fafaf7;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    a.link {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Painel SEO do <span>Marcus</span></h1>
+      <p>TheBiker Blog · Acompanhamento semanal, mensal e trimestral · GSC, Bing, IAs/Copilot, Clarity e Catálogo</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="btnAddSnapshot">+ Novo registro</button>
+      <button class="btn btn-dark" id="btnExport">Exportar JSON</button>
+      <button class="btn btn-dark" id="btnImport">Importar JSON</button>
+      <input type="file" id="importFile" accept=".json" hidden>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Período de visualização">
+      <button class="tab-btn active" data-view="weekly">Semanal (WoW)</button>
+      <button class="tab-btn" data-view="monthly">Mensal (MoM)</button>
+      <button class="tab-btn" data-view="quarterly">Últimos 3 meses</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-outline" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fblog.thebiker.com.br%2F" target="_blank" rel="noopener">Abrir GSC ↗</a>
+      <a class="btn btn-outline" href="https://www.bing.com/webmasters/home?siteUrl=https%3A%2F%2Fblog.thebiker.com.br%2F" target="_blank" rel="noopener">Abrir Bing/IA ↗</a>
+      <a class="btn btn-outline" href="https://clarity.microsoft.com/projects/view/xyo6bi7k8g/dashboard" target="_blank" rel="noopener">Abrir Clarity ↗</a>
+    </div>
+  </div>
+
+  <div class="compare-bar">
+    <strong>Comparar:</strong>
+    <select id="selectCurrent" aria-label="Período atual"></select>
+    <span style="color:var(--muted);font-weight:700;">vs</span>
+    <select id="selectPrevious" aria-label="Período anterior"></select>
+    <span id="compareNote" style="margin-left:auto;color:var(--muted);font-size:0.78rem;"></span>
+  </div>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="charts-grid">
+    <div class="panel" style="margin-bottom:0;">
+      <h2>Impressões &amp; Citações de IA</h2>
+      <p class="subtitle">Evolução no Google (28d/7d), Bing e Microsoft Copilots/IA</p>
+      <div class="chart-wrap"><svg class="chart" id="chartVisibility" viewBox="0 0 560 220"></svg></div>
+      <div class="legend">
+        <span><i class="legend-dot" style="background:#141414;"></i>Impressões GSC</span>
+        <span><i class="legend-dot" style="background:#c80000;"></i>Impressões Bing</span>
+        <span><i class="legend-dot" style="background:#175cd3;"></i>Citações IA (Bing/Copilot)</span>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:0;">
+      <h2>Indexação &amp; Qualidade UX</h2>
+      <p class="subtitle">Páginas indexadas no Google, erros 404 e Quick Backs no Clarity (%)</p>
+      <div class="chart-wrap"><svg class="chart" id="chartHealth" viewBox="0 0 560 220"></svg></div>
+      <div class="legend">
+        <span><i class="legend-dot" style="background:#1e7a34;"></i>Páginas Indexadas (GSC)</span>
+        <span><i class="legend-dot" style="background:#b42318;"></i>Erros 404 (GSC)</span>
+        <span><i class="legend-dot" style="background:#d97706;"></i>Quick Backs Clarity (%)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:20px;">
+    <h2>Histórico comparativo de registros</h2>
+    <p class="subtitle">Clique em qualquer linha para editar ou remover. Os dados ficam salvos localmente no seu navegador (`localStorage`).</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th class="num">Cliques GSC</th>
+            <th class="num">Imp. GSC</th>
+            <th class="num">Pos. GSC</th>
+            <th class="num">Indexadas</th>
+            <th class="num">404s</th>
+            <th class="num">Imp. Bing</th>
+            <th class="num">Citações IA</th>
+            <th class="num">Sessões Clarity</th>
+            <th class="num">Dead Clicks</th>
+            <th class="num">Quick Backs</th>
+            <th class="num">Artigos</th>
+            <th class="num">Bikes /bikes/</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <h2>Palavras-chave em destaque (Bing &amp; GSC)</h2>
+      <p class="subtitle">Termos reais já ranqueando em Top 1–10 no corte de 18/12/2026</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Termo de busca</th>
+              <th>Canal</th>
+              <th class="num">Imp.</th>
+              <th class="num">Pos. Média</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>tecnicas de ciclismo de estrada no sul do brasil</td><td>Bing</td><td class="num">1</td><td class="num"><strong>1,0</strong></td></tr>
+            <tr><td>manutenção básica de bicicleta para entregas</td><td>Bing</td><td class="num">1</td><td class="num"><strong>1,0</strong></td></tr>
+            <tr><td>sensor de potência bike</td><td>Bing</td><td class="num">1</td><td class="num"><strong>3,0</strong></td></tr>
+            <tr><td>ultimas novidades de ciclismo de estrada no sul do brasil</td><td>Bing</td><td class="num">1</td><td class="num"><strong>3,0</strong></td></tr>
+            <tr><td>"scott scale 940" 2026 or 2027 buy usa medium</td><td>Bing</td><td class="num">1</td><td class="num"><strong>3,0</strong></td></tr>
+            <tr><td>the biker</td><td>Bing</td><td class="num">4</td><td class="num"><strong>5,0</strong></td></tr>
+            <tr><td>o que é rc em quadro de bike?</td><td>Bing</td><td class="num">1</td><td class="num"><strong>5,0</strong></td></tr>
+            <tr><td>rotas biker</td><td>Bing</td><td class="num">1</td><td class="num"><strong>6,0</strong></td></tr>
+            <tr><td>cambio eletronico (pilar reescrito)</td><td>GSC</td><td class="num">123</td><td class="num"><strong>8,3</strong></td></tr>
+            <tr><td>review addict rc 20 (pilar reescrito)</td><td>GSC</td><td class="num">34</td><td class="num"><strong>8,1</strong></td></tr>
+            <tr><td>scale</td><td>Bing</td><td class="num">2</td><td class="num"><strong>9,5</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Próximas ações &amp; datas-chave</h2>
+      <p class="subtitle">Checklist operacional para manter o crescimento contínuo</p>
+      <ul class="checklist">
+        <li><span class="badge badge-up">OK</span><div><strong>100% da fila GSC enviada (18/12):</strong> todos os 26 artigos, hubs e 11 bikes 2026/2027 já passaram pela solicitação prioritária.</div></li>
+        <li><span class="badge badge-info">25/12</span><div><strong>Renovação do catálogo `/bikes/`:</strong> revalidar preços/HTTP 200 dos 11 lançamentos na `thebikershop.com.br` antes de vencer o prazo de 7 dias (`portfolioVerifiedAt: 2026-12-18`).</div></li>
+        <li><span class="badge badge-neutral">Próximo</span><div><strong>Nova onda editorial (Componentes &amp; Acessórios):</strong> publicar guias de Capacetes, Pedais Clipless, Selins e Grupos Di2/AXS usando apenas itens em estoque na loja oficial.</div></li>
+        <li><span class="badge badge-neutral">Mensal</span><div><strong>Atualizar este painel:</strong> no início de cada semana/mês, clique em <em>"+ Novo registro"</em> para registrar os números de GSC, Bing/IA, Clarity e `store_click` (GA4).</div></li>
+      </ul>
+      <p class="note"><strong>Nota:</strong> este painel está fora do domínio e do sitemap do blog principal (<code>noindex,nofollow</code>), feito para acompanhamento e compartilhamento direto pelo link. Para atualizar os números oficiais para todos, basta pedir aqui no chat ou usar <em>"+ Novo registro"</em> localmente.</p>
+    </section>
+  </div>
+</main>
+
+<!-- Modal Novo/Editar Registro -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h2 id="modalTitle">Novo registro de métricas</h2>
+    <form id="snapshotForm">
+      <input type="hidden" id="editIndex" value="-1">
+      <div class="form-grid">
+        <div class="field">
+          <label for="fDate">Data do corte</label>
+          <input type="date" id="fDate" required>
+        </div>
+        <div class="field">
+          <label for="fLabel">Rótulo (ex: Sem 51 / Dez 26)</label>
+          <input type="text" id="fLabel" placeholder="Ex: 18/12/2026 (Sem 51)" required>
+        </div>
+        <div class="field">
+          <label for="fType">Tipo</label>
+          <select id="fType">
+            <option value="weekly">Semanal</option>
+            <option value="monthly">Mensal</option>
+            <option value="quarterly">Trimestral (90d)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fGscClicks">Cliques GSC</label>
+          <input type="number" id="fGscClicks" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fGscImp">Impressões GSC</label>
+          <input type="number" id="fGscImp" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fGscPos">Posição média GSC</label>
+          <input type="number" id="fGscPos" min="0" step="0.1" value="0">
+        </div>
+        <div class="field">
+          <label for="fIndexed">Páginas Indexadas (GSC)</label>
+          <input type="number" id="fIndexed" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fErrors404">Erros 404 (GSC)</label>
+          <input type="number" id="fErrors404" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fBingImp">Impressões Bing</label>
+          <input type="number" id="fBingImp" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fBingClicks">Cliques Bing</label>
+          <input type="number" id="fBingClicks" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fAiCitations">Citações IA (Bing/Copilot)</label>
+          <input type="number" id="fAiCitations" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fStoreClicks">Cliques p/ Loja (GA4 store_click)</label>
+          <input type="number" id="fStoreClicks" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fClaritySessions">Sessões Clarity (30d)</label>
+          <input type="number" id="fClaritySessions" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="fDeadClicks">Dead Clicks Clarity (%)</label>
+          <input type="number" id="fDeadClicks" min="0" max="100" step="0.01" value="0">
+        </div>
+        <div class="field">
+          <label for="fQuickBacks">Quick Backs Clarity (%)</label>
+          <input type="number" id="fQuickBacks" min="0" max="100" step="0.01" value="0">
+        </div>
+        <div class="field">
+          <label for="fArticles">Artigos publicados</label>
+          <input type="number" id="fArticles" min="0" step="1" value="25">
+        </div>
+        <div class="field">
+          <label for="fCatalogBikes">Bikes verificadas (/bikes/)</label>
+          <input type="number" id="fCatalogBikes" min="0" step="1" value="11">
+        </div>
+        <div class="field">
+          <label for="fLcpMs">LCP (ms)</label>
+          <input type="number" id="fLcpMs" min="0" step="1" value="796">
+        </div>
+        <div class="field full">
+          <label for="fNotes">Observações</label>
+          <textarea id="fNotes" rows="2" placeholder="Opcional: deploys, novos guias ou eventos relevantes"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="btnCancelModal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar registro</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'thebiker_metrics_dashboard_v1';
+
+  // Dados reais coletados nas auditorias de 13/12 a 18/12/2026
+  const DEFAULT_DATA = [
+    {
+      date: '2026-12-13',
+      label: '13/12/2026 (Baseline 90d)',
+      type: 'quarterly',
+      gscClicks: 5,
+      gscImp: 1290,
+      gscPos: 8.3,
+      indexed: 11,
+      errors404: 9,
+      bingClicks: 0,
+      bingImp: 0,
+      aiCitations: 0,
+      storeClicks: 0,
+      claritySessions: 30,
+      deadClicks: 16.67,
+      quickBacks: 25.0,
+      articles: 18,
+      catalogBikes: 4,
+      lcpMs: 3120,
+      notes: 'Auditoria inicial antes das correções técnicas e de conteúdo.'
+    },
+    {
+      date: '2026-12-18',
+      label: '18/12/2026 (Trimestre 90d)',
+      type: 'quarterly',
+      gscClicks: 5,
+      gscImp: 1370,
+      gscPos: 8.3,
+      indexed: 16,
+      errors404: 7,
+      bingClicks: 0,
+      bingImp: 33,
+      aiCitations: 8,
+      storeClicks: 0,
+      claritySessions: 13,
+      deadClicks: 15.38,
+      quickBacks: 7.69,
+      articles: 26,
+      catalogBikes: 11,
+      lcpMs: 796,
+      notes: '8 citações de IA no Bing/Copilot, 100% da fila GSC enviada e LCP reduzido para 796 ms.'
+    },
+    {
+      date: '2026-11-30',
+      label: 'Nov/2026 (Baseline 28d)',
+      type: 'monthly',
+      gscClicks: 0,
+      gscImp: 450,
+      gscPos: 9.2,
+      indexed: 11,
+      errors404: 9,
+      bingClicks: 0,
+      bingImp: 0,
+      aiCitations: 0,
+      storeClicks: 0,
+      claritySessions: 17,
+      deadClicks: 16.67,
+      quickBacks: 25.0,
+      articles: 18,
+      catalogBikes: 4,
+      lcpMs: 3120,
+      notes: 'Período anterior às otimizações de dezembro.'
+    },
+    {
+      date: '2026-12-18',
+      label: 'Dez/2026 (Parcial 28d)',
+      type: 'monthly',
+      gscClicks: 0,
+      gscImp: 522,
+      gscPos: 9.0,
+      indexed: 16,
+      errors404: 7,
+      bingClicks: 0,
+      bingImp: 33,
+      aiCitations: 8,
+      storeClicks: 0,
+      claritySessions: 13,
+      deadClicks: 15.38,
+      quickBacks: 7.69,
+      articles: 26,
+      catalogBikes: 11,
+      lcpMs: 796,
+      notes: 'Onda técnica, Hub RJ, /lancamentos/ e 8 novos artigos publicados.'
+    },
+    {
+      date: '2026-12-13',
+      label: 'Sem 50 (até 13/12)',
+      type: 'weekly',
+      gscClicks: 0,
+      gscImp: 180,
+      gscPos: 9.8,
+      indexed: 11,
+      errors404: 9,
+      bingClicks: 0,
+      bingImp: 0,
+      aiCitations: 0,
+      storeClicks: 0,
+      claritySessions: 30,
+      deadClicks: 16.67,
+      quickBacks: 25.0,
+      articles: 18,
+      catalogBikes: 4,
+      lcpMs: 3120,
+      notes: 'Antes do deploy de P0/P1 e IndexNow.'
+    },
+    {
+      date: '2026-12-16',
+      label: 'Sem 51a (16/12)',
+      type: 'weekly',
+      gscClicks: 0,
+      gscImp: 210,
+      gscPos: 9.7,
+      indexed: 12,
+      errors404: 9,
+      bingClicks: 0,
+      bingImp: 15,
+      aiCitations: 0,
+      storeClicks: 0,
+      claritySessions: 17,
+      deadClicks: 11.76,
+      quickBacks: 23.53,
+      articles: 23,
+      catalogBikes: 11,
+      lcpMs: 796,
+      notes: 'Primeiras impressões no Bing + queda de Dead Clicks para 11,76%.'
+    },
+    {
+      date: '2026-12-18',
+      label: 'Sem 51b (18/12)',
+      type: 'weekly',
+      gscClicks: 0,
+      gscImp: 238,
+      gscPos: 9.6,
+      indexed: 16,
+      errors404: 7,
+      bingClicks: 0,
+      bingImp: 33,
+      aiCitations: 8,
+      storeClicks: 0,
+      claritySessions: 13,
+      deadClicks: 15.38,
+      quickBacks: 7.69,
+      articles: 26,
+      catalogBikes: 11,
+      lcpMs: 796,
+      notes: '8 citações IA no Bing/Copilot, Quick Backs em 7,69%, 51 URLs no IndexNow e novo guia Selins Syncros vs Fizik publicado.'
+    }
+  ];
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (_) {}
+    return DEFAULT_DATA.slice();
+  }
+
+  function saveData(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  let data = loadData();
+  let currentView = 'weekly';
+
+  function filteredData() {
+    return data
+      .map((item, idx) => ({ ...item, _idx: idx }))
+      .filter((item) => item.type === currentView)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label));
+  }
+
+  function formatDelta(cur, prev, { lowerIsBetter = false, suffix = '' } = {}) {
+    if (prev === undefined || prev === null || isNaN(prev)) return { cls: 'badge-neutral', text: '—' };
+    const diff = +(cur - prev).toFixed(2);
+    if (diff === 0) return { cls: 'badge-neutral', text: '0' + suffix };
+    const good = lowerIsBetter ? diff < 0 : diff > 0;
+    const arrow = diff > 0 ? '▲' : '▼';
+    const pct = prev > 0 ? ` (${diff > 0 ? '+' : ''}${((diff / prev) * 100).toFixed(0)}%)` : '';
+    return {
+      cls: good ? 'badge-up' : 'badge-down',
+      text: `${arrow} ${diff > 0 ? '+' : ''}${diff}${suffix}${pct}`
+    };
+  }
+
+  function renderSelectors(list) {
+    const selCur = document.getElementById('selectCurrent');
+    const selPrev = document.getElementById('selectPrevious');
+    selCur.innerHTML = '';
+    selPrev.innerHTML = '';
+    list.forEach((item, i) => {
+      const o1 = new Option(item.label, i);
+      const o2 = new Option(item.label, i);
+      selCur.add(o1);
+      selPrev.add(o2);
+    });
+    if (list.length >= 2) {
+      selCur.value = list.length - 1;
+      selPrev.value = list.length - 2;
+    } else if (list.length === 1) {
+      selCur.value = 0;
+      selPrev.value = 0;
+    }
+  }
+
+  function renderKPIs(cur, prev) {
+    const grid = document.getElementById('kpiGrid');
+    const cards = [
+      { label: 'Impressões Google (GSC)', value: (cur.gscImp || 0).toLocaleString('pt-BR'), delta: formatDelta(cur.gscImp, prev?.gscImp), sub: `Anterior: ${(prev?.gscImp ?? 0).toLocaleString('pt-BR')}` },
+      { label: 'Cliques Google (GSC)', value: (cur.gscClicks || 0).toLocaleString('pt-BR'), delta: formatDelta(cur.gscClicks, prev?.gscClicks), sub: `Pos. média: ${cur.gscPos || '—'}` },
+      { label: 'Citações em IAs (Bing/Copilot)', value: (cur.aiCitations || 0).toLocaleString('pt-BR'), delta: formatDelta(cur.aiCitations, prev?.aiCitations), sub: `Imp. Bing: ${cur.bingImp || 0}` },
+      { label: 'Páginas Indexadas (GSC)', value: (cur.indexed || 0).toLocaleString('pt-BR'), delta: formatDelta(cur.indexed, prev?.indexed), sub: `Erros 404: ${cur.errors404 ?? 0}` },
+      { label: 'Erros 404 (GSC)', value: (cur.errors404 ?? 0).toLocaleString('pt-BR'), delta: formatDelta(cur.errors404, prev?.errors404, { lowerIsBetter: true }), sub: `Anterior: ${prev?.errors404 ?? 0}` },
+      { label: 'Quick Backs Clarity', value: `${(cur.quickBacks ?? 0).toFixed(2)}%`, delta: formatDelta(cur.quickBacks, prev?.quickBacks, { lowerIsBetter: true, suffix: '%' }), sub: `Dead Clicks: ${(cur.deadClicks ?? 0).toFixed(2)}%` },
+      { label: 'Artigos & Catálogo /bikes/', value: `${cur.articles || 0} / ${cur.catalogBikes || 0}`, delta: formatDelta(cur.articles, prev?.articles, { suffix: ' arts' }), sub: `Bikes 2026/27: ${cur.catalogBikes || 0}` },
+      { label: 'LCP (Velocidade)', value: `${cur.lcpMs || 0} ms`, delta: formatDelta(cur.lcpMs, prev?.lcpMs, { lowerIsBetter: true, suffix: ' ms' }), sub: `Cliques Loja (GA4): ${cur.storeClicks || 0}` }
+    ];
+    grid.innerHTML = cards.map((c) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${c.label}</div>
+        <div class="kpi-value">${c.value}</div>
+        <div class="kpi-meta">
+          <span class="badge ${c.delta.cls}">${c.delta.text}</span>
+          <span>${c.sub}</span>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('compareNote').textContent = cur.notes ? `Nota: ${cur.notes}` : '';
+  }
+
+  function drawBarChart(svgId, labels, series) {
+    const svg = document.getElementById(svgId);
+    const W = 560, H = 220;
+    const pad = { top: 20, right: 20, bottom: 38, left: 44 };
+    const innerW = W - pad.left - pad.right;
+    const innerH = H - pad.top - pad.bottom;
+
+    const maxVal = Math.max(10, ...series.flatMap((s) => s.values));
+    const niceMax = Math.ceil(maxVal * 1.15);
+
+    let out = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.top + innerH - (innerH * i) / 4;
+      const val = Math.round((niceMax * i) / 4);
+      out += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#ecece7" stroke-width="1"/>`;
+      out += `<text x="${pad.left - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#777">${val}</text>`;
+    }
+
+    const groupCount = Math.max(1, labels.length);
+    const groupW = innerW / groupCount;
+    const barGap = 4;
+    const barW = Math.min(28, Math.max(8, (groupW - 18 - barGap * (series.length - 1)) / series.length));
+
+    labels.forEach((lbl, gi) => {
+      const groupCenter = pad.left + gi * groupW + groupW / 2;
+      const totalBarsW = series.length * barW + (series.length - 1) * barGap;
+      const startX = groupCenter - totalBarsW / 2;
+
+      series.forEach((s, si) => {
+        const v = s.values[gi] || 0;
+        const h = (v / niceMax) * innerH;
+        const x = startX + si * (barW + barGap);
+        const y = pad.top + innerH - h;
+        out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${s.color}">
+          <title>${lbl} — ${s.name}: ${v}</title>
+        </rect>`;
+        if (v > 0) {
+          out += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${s.color}">${v}</text>`;
+        }
+      });
+
+      const shortLbl = lbl.replace(/\s*\(.*\)$/, '');
+      out += `<text x="${groupCenter.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10" fill="#555">${shortLbl}</text>`;
+    });
+
+    svg.innerHTML = out;
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('historyBody');
+    const sorted = data.map((item, idx) => ({ ...item, _idx: idx })).sort((a, b) => b.date.localeCompare(a.date) || a.type.localeCompare(b.type));
+    const typeLabel = { weekly: 'Semanal', monthly: 'Mensal', quarterly: '90d' };
+    tbody.innerHTML = sorted.map((r) => `
+      <tr>
+        <td><strong>${r.label}</strong><br><span style="font-size:0.74rem;color:#888;">${r.date}</span></td>
+        <td><span class="badge badge-neutral">${typeLabel[r.type] || r.type}</span></td>
+        <td class="num">${r.gscClicks}</td>
+        <td class="num">${(r.gscImp || 0).toLocaleString('pt-BR')}</td>
+        <td class="num">${r.gscPos}</td>
+        <td class="num"><strong>${r.indexed}</strong></td>
+        <td class="num">${r.errors404}</td>
+        <td class="num">${r.bingImp}</td>
+        <td class="num"><strong>${r.aiCitations}</strong></td>
+        <td class="num">${r.claritySessions}</td>
+        <td class="num">${Number(r.deadClicks).toFixed(2)}%</td>
+        <td class="num">${Number(r.quickBacks).toFixed(2)}%</td>
+        <td class="num">${r.articles}</td>
+        <td class="num">${r.catalogBikes}</td>
+        <td>
+          <button class="btn btn-outline" style="padding:4px 8px;font-size:0.74rem;" data-edit="${r._idx}">Editar</button>
+          <button class="btn btn-outline" style="padding:4px 8px;font-size:0.74rem;color:#b42318;" data-del="${r._idx}">×</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function render() {
+    const list = filteredData();
+    renderSelectors(list);
+    if (list.length > 0) {
+      const curIdx = Number(document.getElementById('selectCurrent').value) || list.length - 1;
+      const prevIdx = Number(document.getElementById('selectPrevious').value) || Math.max(0, list.length - 2);
+      renderKPIs(list[curIdx], list[prevIdx]);
+      const labels = list.map((d) => d.label);
+      drawBarChart('chartVisibility', labels, [
+        { name: 'Imp. GSC', color: '#141414', values: list.map((d) => d.gscImp) },
+        { name: 'Imp. Bing', color: '#c80000', values: list.map((d) => d.bingImp) },
+        { name: 'Citações IA', color: '#175cd3', values: list.map((d) => d.aiCitations) }
+      ]);
+      drawBarChart('chartHealth', labels, [
+        { name: 'Indexadas', color: '#1e7a34', values: list.map((d) => d.indexed) },
+        { name: 'Erros 404', color: '#b42318', values: list.map((d) => d.errors404) },
+        { name: 'Quick Backs %', color: '#d97706', values: list.map((d) => Math.round(d.quickBacks)) }
+      ]);
+    }
+    renderTable();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentView = btn.dataset.view;
+      render();
+    });
+  });
+
+  ['selectCurrent', 'selectPrevious'].forEach((id) => {
+    document.getElementById(id).addEventListener('change', () => {
+      const list = filteredData();
+      const cur = list[Number(document.getElementById('selectCurrent').value)];
+      const prev = list[Number(document.getElementById('selectPrevious').value)];
+      if (cur) renderKPIs(cur, prev);
+    });
+  });
+
+  // Modal controls
+  const backdrop = document.getElementById('modalBackdrop');
+  const form = document.getElementById('snapshotForm');
+  function openModal(idx = -1) {
+    document.getElementById('editIndex').value = idx;
+    document.getElementById('modalTitle').textContent = idx >= 0 ? 'Editar registro de métricas' : 'Novo registro de métricas';
+    if (idx >= 0) {
+      const r = data[idx];
+      fDate.value = r.date; fLabel.value = r.label; fType.value = r.type;
+      fGscClicks.value = r.gscClicks; fGscImp.value = r.gscImp; fGscPos.value = r.gscPos;
+      fIndexed.value = r.indexed; fErrors404.value = r.errors404;
+      fBingImp.value = r.bingImp; fBingClicks.value = r.bingClicks; fAiCitations.value = r.aiCitations;
+      fStoreClicks.value = r.storeClicks || 0;
+      fClaritySessions.value = r.claritySessions; fDeadClicks.value = r.deadClicks; fQuickBacks.value = r.quickBacks;
+      fArticles.value = r.articles; fCatalogBikes.value = r.catalogBikes; fLcpMs.value = r.lcpMs;
+      fNotes.value = r.notes || '';
+    } else {
+      form.reset();
+      fDate.value = new Date().toISOString().slice(0, 10);
+      fType.value = currentView;
+      fArticles.value = 26;
+      fCatalogBikes.value = 11;
+      fLcpMs.value = 796;
+    }
+    backdrop.classList.add('open');
+  }
+  document.getElementById('btnAddSnapshot').addEventListener('click', () => openModal(-1));
+  document.getElementById('btnCancelModal').addEventListener('click', () => backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const record = {
+      date: fDate.value,
+      label: fLabel.value.trim(),
+      type: fType.value,
+      gscClicks: Number(fGscClicks.value) || 0,
+      gscImp: Number(fGscImp.value) || 0,
+      gscPos: Number(fGscPos.value) || 0,
+      indexed: Number(fIndexed.value) || 0,
+      errors404: Number(fErrors404.value) || 0,
+      bingClicks: Number(fBingClicks.value) || 0,
+      bingImp: Number(fBingImp.value) || 0,
+      aiCitations: Number(fAiCitations.value) || 0,
+      storeClicks: Number(fStoreClicks.value) || 0,
+      claritySessions: Number(fClaritySessions.value) || 0,
+      deadClicks: Number(fDeadClicks.value) || 0,
+      quickBacks: Number(fQuickBacks.value) || 0,
+      articles: Number(fArticles.value) || 0,
+      catalogBikes: Number(fCatalogBikes.value) || 0,
+      lcpMs: Number(fLcpMs.value) || 0,
+      notes: fNotes.value.trim()
+    };
+    const idx = Number(document.getElementById('editIndex').value);
+    if (idx >= 0) data[idx] = record;
+    else data.push(record);
+    saveData(data);
+    currentView = record.type;
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === currentView));
+    backdrop.classList.remove('open');
+    render();
+  });
+
+  document.getElementById('historyBody').addEventListener('click', (e) => {
+    const edit = e.target.closest('[data-edit]');
+    const del = e.target.closest('[data-del]');
+    if (edit) openModal(Number(edit.dataset.edit));
+    if (del) {
+      const idx = Number(del.dataset.del);
+      if (confirm(`Remover o registro "${data[idx].label}"?`)) {
+        data.splice(idx, 1);
+        saveData(data);
+        render();
+      }
+    }
+  });
+
+  // Export / Import
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `thebiker-metricas-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('btnImport').addEventListener('click', () => document.getElementById('importFile').click());
+  document.getElementById('importFile').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (Array.isArray(parsed)) {
+          data = parsed;
+          saveData(data);
+          render();
+          alert('Dados importados com sucesso!');
+        }
+      } catch (err) {
+        alert('JSON inválido: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
