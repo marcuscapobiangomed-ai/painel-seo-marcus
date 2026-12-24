@@ -621,6 +621,12 @@
 
     <section class="kpi-grid" id="kpiGrid"></section>
 
+    <section class="panel" style="margin-bottom:24px;" aria-label="Audiência, cliques e vendas">
+      <h2>Audiência, cliques e vendas</h2>
+      <p class="subtitle">Funil do blog até a loja. Campos sem dado aparecem como “Sem dados” — nunca estimamos.</p>
+      <div class="kpi-grid" id="abvGrid"></div>
+    </section>
+
     <section class="panel" style="margin-bottom:24px;" aria-label="Visibilidade em Inteligências Artificiais">
       <h2>Presença comprovada em IAs (auditoria de 22/12/2026)</h2>
       <p class="subtitle">Regra permanente: toda atualização deste painel inclui buscas reais com prompts simples e humanos para comprovar onde o blog aparece.</p>
@@ -929,6 +935,10 @@
               max="100" step="1" placeholder="Opcional"></div>
           <div class="field"><label for="fStoreClicks">Cliques para a loja</label><input type="number" id="fStoreClicks"
               min="0" value="0"></div>
+          <div class="field"><label for="fSessions">Sessões (GA4)</label><input type="number" id="fSessions" min="0" placeholder="Opcional"></div>
+          <div class="field"><label for="fUsers">Usuários (GA4)</label><input type="number" id="fUsers" min="0" placeholder="Opcional"></div>
+          <div class="field"><label for="fOrders">Pedidos (loja/afiliado)</label><input type="number" id="fOrders" min="0" placeholder="Opcional"></div>
+          <div class="field"><label for="fRevenue">Receita atribuída (R$)</label><input type="number" id="fRevenue" min="0" step="0.01" placeholder="Opcional"></div>
           <div class="field"><label for="fClaritySessions">Visitas (Clarity)</label><input type="number"
               id="fClaritySessions" min="0" value="0"></div>
           <div class="field"><label for="fDeadClicks">Cliques sem ação (%)</label><input type="number" id="fDeadClicks"
@@ -1190,7 +1200,40 @@
       </div>
     `).join('');
 
+        renderABV(cur, prev);
         document.getElementById('compareNote').textContent = cur.notes ? cur.notes : '';
+      }
+
+      function renderABV(cur, prev) {
+        const has = (v) => v !== null && v !== undefined && v !== '';
+        const n = (v) => Number(v).toLocaleString('pt-BR');
+        const brl = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const pct = (a, b) => (has(a) && has(b) && b > 0) ? `${((a / b) * 100).toFixed(1).replace('.', ',')}%` : null;
+        const nodata = { cls: 'badge-neutral', text: 'Sem dados' };
+        const delta = (c, p, o) => (has(c) && has(p)) ? formatDelta(c, p, o) : nodata;
+        const sessions = has(cur.sessions) ? cur.sessions : null;
+        const searchClicks = (cur.gscClicks || 0) + (cur.bingClicks || 0);
+        const prevSearch = prev ? (prev.gscClicks || 0) + (prev.bingClicks || 0) : null;
+        const ctr = pct(cur.storeClicks, sessions);
+        const aov = has(cur.orders) && cur.orders > 0 && has(cur.revenue) ? brl(cur.revenue / cur.orders) : null;
+        const conv = pct(cur.orders, cur.storeClicks);
+        const cards = [
+          { label: 'Sessões (GA4)', help: 'Visitas totais ao blog', value: has(sessions) ? n(sessions) : '—', delta: delta(sessions, prev?.sessions), compare: `Usuários: <strong>${has(cur.users) ? n(cur.users) : 'sem dados'}</strong>` },
+          { label: 'Cliques vindos de buscas', help: 'Google + Bing (Search Console e Webmaster)', value: n(searchClicks), delta: prev ? formatDelta(searchClicks, prevSearch) : nodata, compare: `Google: <strong>${n(cur.gscClicks || 0)}</strong> · Bing: <strong>${n(cur.bingClicks || 0)}</strong>` },
+          { label: 'Cliques para a loja', help: 'store_click + affiliate_click no GA4', value: n(cur.storeClicks || 0), delta: prev ? formatDelta(cur.storeClicks || 0, prev.storeClicks || 0) : nodata, compare: `Taxa sobre sessões: <strong>${ctr || 'sem dados'}</strong>` },
+          { label: 'Pedidos atribuídos', help: 'Pedidos com UTM thebikerblog (loja/afiliado)', value: has(cur.orders) ? n(cur.orders) : '—', delta: delta(cur.orders, prev?.orders), compare: `Conversão dos cliques: <strong>${conv || 'sem dados'}</strong>` },
+          { label: 'Receita atribuída', help: 'Valor vendido a partir do blog', value: has(cur.revenue) ? brl(cur.revenue) : '—', delta: delta(cur.revenue, prev?.revenue), compare: `Ticket médio: <strong>${aov || 'sem dados'}</strong>` }
+        ];
+        document.getElementById('abvGrid').innerHTML = cards.map((c) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${c.label}</div>
+        <div class="kpi-help">${c.help}</div>
+        <div class="kpi-value">${c.value}</div>
+        <div class="kpi-meta">
+          <span class="badge ${c.delta.cls}">${c.delta.text}</span>
+          <span class="kpi-compare">${c.compare}</span>
+        </div>
+      </div>`).join('');
       }
 
       function drawBarChart(svgId, labels, series) {
@@ -1321,6 +1364,8 @@
           fAiReferrals.value = r.aiReferrals ?? 0;
           fAiSov.value = (r.aiSov !== null && r.aiSov !== undefined) ? r.aiSov : '';
           fStoreClicks.value = r.storeClicks || 0;
+          fSessions.value = r.sessions ?? ''; fUsers.value = r.users ?? '';
+          fOrders.value = r.orders ?? ''; fRevenue.value = r.revenue ?? '';
           fClaritySessions.value = r.claritySessions; fDeadClicks.value = r.deadClicks; fQuickBacks.value = r.quickBacks;
           fArticles.value = r.articles; fCatalogBikes.value = r.catalogBikes; fLcpMs.value = r.lcpMs;
           fNotes.value = r.notes || '';
@@ -1348,6 +1393,10 @@
           aiReferrals: Number(fAiReferrals.value) || 0,
           aiSov: fAiSov.value === '' ? null : Number(fAiSov.value),
           storeClicks: Number(fStoreClicks.value) || 0,
+          sessions: fSessions.value === '' ? null : Number(fSessions.value),
+          users: fUsers.value === '' ? null : Number(fUsers.value),
+          orders: fOrders.value === '' ? null : Number(fOrders.value),
+          revenue: fRevenue.value === '' ? null : Number(fRevenue.value),
           claritySessions: Number(fClaritySessions.value) || 0, deadClicks: Number(fDeadClicks.value) || 0, quickBacks: Number(fQuickBacks.value) || 0,
           articles: Number(fArticles.value) || 0, catalogBikes: Number(fCatalogBikes.value) || 0, lcpMs: Number(fLcpMs.value) || 0,
           notes: fNotes.value.trim()
