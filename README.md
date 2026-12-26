@@ -7,15 +7,15 @@ Painel executivo, responsivo e compartilhável (`noindex,nofollow`) para acompan
 - **Plano de continuidade completo:** veja `docs/HANDOFF-CONTINUIDADE.md` no repositório `thebikerblog`.
 
 ## Último corte publicado (25/12/2026)
-- **Atualização completa OpenSEO + painel `v12`** (relatório completo em `docs/operations/seo-weekly-2026-12-25.md` no repo `thebikerblog`)
+- **Atualização completa OpenSEO + Onda 2 de melhorias + painel `v13`** (relatório completo em `docs/operations/seo-weekly-2026-12-25.md` no repo `thebikerblog`)
 - **33 artigos publicados** (com fotos HD oficiais da `thebikershop.com.br` — Dia 1/30: `presente-de-natal-para-ciclista-2026`, 10 itens `InStock` com UTM padronizada, IndexNow HTTP 200)
 - **Google Search Console:** **54 páginas indexadas** (vs 42, +29%), `/sitemap.xml` **Processado** (56 descobertas, zero erro temporário); **7d (18–24/12):** `12` cliques (+300%) / `1.069` imp. (+91%) / pos. `7,5º`; **90d:** `18` cliques (+125%) / `2.446` imp. (+41%)
 - **Bing & Copilot AI (3M):** `4` cliques (+300%), `156` imp. (+88%), `57` URLs indexadas e **`41` citações de IA em `8` páginas** (vs `8` em `3` — **+413%**)
 - **GA4:** `38` sessões / `32` usuários (90d), `18` / `15` (28d), `11` / `9` (7d); `6` `store_click` (90d), `2` `ai_referral_visit`, `5` `size_calculator_complete`
 - **Clarity:** **7d:** `8` sessões (0 bots), **Quick Backs `12,50%`** (vs `44,44%`), **0% dead clicks / erros JS**; **30d:** `23` sessões, Quick Backs `21,74%` (amostra CWV 1 PV: LCP `3,1 s`)
-- **Auditoria técnica OpenSEO ao vivo:** `57/57` URLs `HTTP 200`, TTFB médio `221 ms`, `7/7` arq. IA OK, `0` duplicatas, `0` erros JSON-LD; **link interno 404 corrigido** (`shimano-105-di2-vs-105-mecanico-12v`) e **Scott Addict RC Pro Di2 migrada para a URL `2027` (`R$ 94.999`, InStock)**
+- **Auditoria técnica OpenSEO pós-Onda 2 (deploy `51880737825`):** `58/58` URLs `HTTP 200`, `0` links internos 404, **`48/48` `og:image` (100%)**, `0` alertas de `alt`, `0` descrições curtas, alertas reduzidos de **`59 → 13` (-78%)**, **UTMs por página/post ativas em 100% dos links da loja** via `analytics-events.js`, **Scott Addict RC Pro Di2 migrada para `2027` (`R$ 94.999`, InStock)** e **3 páginas prioritárias do GSC reotimizadas** (`relacao-marchas`, `tamanho-road-bike`, `mercado-bikes-brasil`)
 - **Buscas reais em IAs (25/12):** **Perplexity `6/8` (75%, `4× #1`)** no blog (`7/8` c/ loja), **Google/Vertex `6/10` (60%)** padrão (`3/5` no corte extra 25/12 incl. UT800!), e **ChatGPT `1/1` verif.** no Prompt 1 (Prompts 2–8 timeout MCP)
-- **11 lançamentos Scott 2026/2027** revalidados em 25/12 (`8 InStock`, `3 OutOfStock`: Addict 50, Scale 910, Scale 935); `STORAGE_KEY` em **`v12`**
+- **11 lançamentos Scott 2026/2027** revalidados em 25/12 (`8 InStock`, `3 OutOfStock`: Addict 50, Scale 910, Scale 935); `STORAGE_KEY` em **`v13`**
 
 ## Como atualizar no novo PC
 ```bash
