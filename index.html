@@ -691,7 +691,7 @@
 
     <section class="panel" style="margin-bottom:24px;" aria-label="Auditoria Técnica OpenSEO e Metas 30 dias">
       <h2>Auditoria Técnica OpenSEO 100/100 (26/12/2026) &amp; Metas 30 dias</h2>
-      <p class="subtitle">Re-auditoria ao vivo nas <strong>58 URLs</strong> do <code>sitemap.xml</code> após deploy <code>51946223750</code> (<code>9931ed49</code>): <strong>0 críticos, 0 alertas e 0 avisos</strong> (de 59 → 13 → <strong>0</strong>).</p>
+      <p class="subtitle">Re-auditoria ao vivo nas <strong>58 URLs</strong> do <code>sitemap.xml</code> após deploy <code>51946223750</code> (<code>9931ed49</code>): <strong>0 críticos, 0 alertas e 0 avisos</strong> (de 59 → 13 → <strong>0</strong>). Com o Dia 2/30 (<code>15cb0de0</code>), o sitemap avançou para <strong>59 URLs</strong>.</p>
       <div class="kpi-grid" style="margin-bottom:18px;">
         <div class="kpi-card">
           <div class="kpi-label">Score Técnico OpenSEO</div>
@@ -733,7 +733,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Posts publicados</td><td class="num">33</td><td class="num">62</td><td><span class="badge badge-up">Dia 1/30 OK</span></td></tr>
+                <tr><td>Posts publicados</td><td class="num">34</td><td class="num">62</td><td><span class="badge badge-up">Dia 2/30 OK</span></td></tr>
                 <tr><td>Páginas indexadas (GSC)</td><td class="num">54</td><td class="num">≥ 70</td><td><span class="badge badge-up">77% da meta</span></td></tr>
                 <tr><td>Cliques Google (7d)</td><td class="num">12</td><td class="num">≥ 18</td><td><span class="badge badge-up">+300% sem.</span></td></tr>
                 <tr><td>Citações IA (Bing/Copilot)</td><td class="num">41</td><td class="num">≥ 20</td><td><span class="badge badge-up">Superada!</span></td></tr>
@@ -851,6 +851,12 @@
         <h2>O que fizemos e próximos passos</h2>
         <p class="subtitle">Acompanhamento direto do plano de crescimento</p>
         <ul class="checklist">
+          <li><span class="badge badge-up">Feito</span>
+            <div><strong>Dia 2/30 (26/12/2026) — 34º artigo no ar + GSC/Bing/IndexNow + aprendizado:</strong> publicado
+              <code>revisao-bike-viagens-fim-de-ano</code> (5 etapas técnicas, 5 fotos HD oficiais ≥ 800×800 com fundo branco limpo, 8 links internos no corpo / 13 na página, 9 links explícitos <code>thebikershop.com.br</code> com UTM padronizada + 8 automáticos). Deploy <code>51952492303</code> verde, <strong>IndexNow <code>HTTP 200</code> (59 URLs)</strong>, <strong>GSC</strong> indexação solicitada, <strong>Bing URL Submission</strong> enviado, inspeção visual ao vivo OK (0 erros de console), buffer com <strong>28 pautas + 6 reservas</strong>.<br>
+              <strong>Checagem Google/Vertex (26/12, 5 prompts humanos):</strong> <strong>2/5 (40%)</strong> — <code>2/2</code> nos já consolidados (<code>calculadora tamanho bike estrada</code> <strong>#1</strong> e <code>scott addict rc pro vs rc 20 di2 2026</code> blog + loja); pautas novas de 25/12 e 26/12 aguardando indexação.<br>
+              <strong>Aprendizado do Dia 2:</strong> em páginas Nuvemshop (<code>thebikershop.com.br</code>), o primeiro bloco JSON-LD <code>@type: Product</code> frequentemente pertence ao carrossel de relacionados e URLs <code>-1024-1024.webp</code> podem entregar masters menores que 800×800 px (ex.: <code>mini-ferramenta-pro-mini-13</code> em <code>524×524</code> e <code>camara-de-ar-blackline-tpu</code> em <code>480×480</code>). Validar <code>mainEntityOfPage</code>/URL do JSON-LD e dimensões reais com <code>sharp</code> antes de redigir evita divergência de produto/preço e quebra do padrão HD.</div>
+          </li>
           <li><span class="badge badge-up">Feito</span>
             <div><strong>OpenSEO 100/100 ao vivo (26/12 — deploy <code>51946223750</code> / <code>9931ed49</code>):</strong> cap automático de <code>&lt;title&gt;</code> ≤ 70c em <code>_includes/head.html</code>, sticky sidebar e thumbnail RJ corrigidos, cache busting atualizado e re-auditoria completa nas <strong>58/58 URLs HTTP 200</strong> com <strong>0 críticos, 0 alertas e 0 avisos</strong> (TTFB mediano <strong>254 ms</strong>, 48/48 <code>og:image</code>, 0 links 404, 0 <code>alt</code> vazios e 0 duplicatas).</div>
           </li>
@@ -979,7 +985,7 @@
           <div class="field"><label for="fQuickBacks">Desistência rápida (%)</label><input type="number"
               id="fQuickBacks" min="0" max="100" step="0.01" value="0"></div>
           <div class="field"><label for="fArticles">Artigos publicados</label><input type="number" id="fArticles"
-              min="0" value="33"></div>
+              min="0" value="34"></div>
           <div class="field"><label for="fCatalogBikes">Bikes na vitrine</label><input type="number" id="fCatalogBikes"
               min="0" value="11"></div>
           <div class="field"><label for="fLcpMs">Tempo de abertura (ms)</label><input type="number" id="fLcpMs" min="0"
@@ -997,7 +1003,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'thebiker_metrics_dashboard_v14';
+      const STORAGE_KEY = 'thebiker_metrics_dashboard_v15';
 
       const DEFAULT_DATA = [
         {
@@ -1042,8 +1048,8 @@
           bingClicks: 4, bingImp: 156, aiCitations: 41, aiReferrals: 2, aiSov: 60,
           storeClicks: 6, sessions: 38, users: 32, orders: null, revenue: null,
           claritySessions: 23, deadClicks: 8.70, quickBacks: 21.74,
-          articles: 33, catalogBikes: 11, lcpMs: 3100,
-          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 33 artigos (Dia 1/30 OK), link 404 e Addict RC Pro 2027 corrigidos.'
+          articles: 34, catalogBikes: 11, lcpMs: 3100,
+          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 26/12: Dia 2/30 OK (34 artigos, 59 URLs no sitemap, GSC/Bing/IndexNow HTTP 200, buffer 28+6).'
         },
         {
           date: '2026-11-30',
@@ -1087,8 +1093,8 @@
           bingClicks: 4, bingImp: 156, aiCitations: 41, aiReferrals: 0, aiSov: 60,
           storeClicks: 2, sessions: 18, users: 15, orders: null, revenue: null,
           claritySessions: 23, deadClicks: 8.70, quickBacks: 21.74,
-          articles: 33, catalogBikes: 11, lcpMs: 3100,
-          notes: '28d até 24/12 (Bing/IA janela 3M); 18 sessões GA4 (72,2% orgânico), 54 indexadas, 41 citações IA Bing; LCP 3,1 s = amostra 1 PV Clarity.'
+          articles: 34, catalogBikes: 11, lcpMs: 3100,
+          notes: '28d até 24/12 (Bing/IA janela 3M); 18 sessões GA4 (72,2% orgânico), 54 indexadas, 41 citações IA Bing; LCP 3,1 s = amostra 1 PV Clarity. 26/12: Dia 2/30 publicado (34 artigos).'
         },
         {
           date: '2026-12-13',
@@ -1132,8 +1138,8 @@
           bingClicks: 4, bingImp: 156, aiCitations: 41, aiReferrals: 0, aiSov: 60,
           storeClicks: 1, sessions: 11, users: 9, orders: null, revenue: null,
           claritySessions: 8, deadClicks: 0, quickBacks: 12.50,
-          articles: 33, catalogBikes: 11, lcpMs: 3100,
-          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos hoje.'
+          articles: 34, catalogBikes: 11, lcpMs: 3100,
+          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 26/12: Dia 2/30 publicado (34 artigos, 59 URLs sitemap, GSC/Bing/IndexNow HTTP 200, Vertex 2/5).'
         }
       ];
 
