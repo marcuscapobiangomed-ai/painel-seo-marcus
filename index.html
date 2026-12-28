@@ -691,7 +691,7 @@
 
     <section class="panel" style="margin-bottom:24px;" aria-label="Auditoria Técnica OpenSEO e Metas 30 dias">
       <h2>Auditoria Técnica OpenSEO 100/100 (26/12/2026) &amp; Metas 30 dias</h2>
-      <p class="subtitle">Re-auditoria ao vivo nas <strong>58 URLs</strong> do <code>sitemap.xml</code> após deploy <code>51946223750</code> (<code>9931ed49</code>): <strong>0 críticos, 0 alertas e 0 avisos</strong> (de 59 → 13 → <strong>0</strong>). Com o Dia 4/30 (<code>be752fcd</code>) e a expansão do comparador para <strong>33 bikes verificadas</strong> (<code>5e660c53</code>), o sitemap avançou para <strong>86 URLs</strong>.</p>
+      <p class="subtitle">Re-auditoria ao vivo nas <strong>58 URLs</strong> do <code>sitemap.xml</code> após deploy <code>51946223750</code> (<code>9931ed49</code>): <strong>0 críticos, 0 alertas e 0 avisos</strong> (de 59 → 13 → <strong>0</strong>). Com o Dia 4/30 (<code>be752fcd</code>), a expansão para <strong>33 bikes verificadas</strong> (<code>5e660c53</code>) e o <strong>Comparator Studio + 10 páginas estáticas de duelos</strong> (<code>d5952156</code>), o sitemap avançou para <strong>96 URLs</strong>.</p>
       <div class="kpi-grid" style="margin-bottom:18px;">
         <div class="kpi-card">
           <div class="kpi-label">Score Técnico OpenSEO</div>
@@ -851,6 +851,9 @@
         <h2>O que fizemos e próximos passos</h2>
         <p class="subtitle">Acompanhamento direto do plano de crescimento</p>
         <ul class="checklist">
+          <li><span class="badge badge-up">Feito</span>
+            <div><strong>Comparator Studio + 10 páginas SEO de duelos + CTAs diretos nas 33 fichas (28/12 — deploy <code>52403489831</code> / <code>d5952156</code>):</strong> publicado o novo palco estúdio sem recorte vertical (<code>420×152</code>, <code>verticalClip: false</code>), zoom dialog limpo com CTA visível, <strong>29/33 bikes com peso aproximado exibido</strong> (<code>~7,9 kg (aprox.)</code>, <code>~25,7 kg (aprox.)</code>), <code>Alumínio</code>/<code>MTB infantil</code> normalizados em PT-BR, <strong>10 páginas estáticas SEO em <code>/comparar/&lt;duelo&gt;/</code></strong> + <code>api/comparisons.json</code>, e card de conversão WCAG AA+ com botão direto <code>storeProductUrl</code> + UTM nas <strong>33 fichas <code>/bikes/</code></strong>. <code>sitemap.xml</code> saltou para <strong>96 URLs</strong>, <strong>IndexNow <code>HTTP 200</code> (96 URLs)</strong> e auditoria ao vivo no Chrome com <strong>0 erros de console</strong>.</div>
+          </li>
           <li><span class="badge badge-up">Feito</span>
             <div><strong>Comparador &amp; Catálogo expandidos para 33 bikes verificadas (28/12 — deploy <code>52337200858</code> / <code>5e660c53</code>):</strong> de <code>11 → 33</code> bicicletas completas no comparador, <code>api/products.json</code> e <code>/bikes/</code> (<strong>100% das 31 bicicletas completas <code>InStock</code></strong> da loja em Scott, Oggi e TSW + 2 modelos 2026 em acompanhamento), incluindo <strong>Foil RC 10/20 2027</strong>, <strong>Spark RC World Cup Evo / Team Issue / Comp 2027</strong>, <strong>Scale 20/60 2027</strong>, <strong>Plasma RC Pro 2027</strong>, <strong>Speedster Gravel 30</strong>, <strong>Strike eRIDE 920 Evo</strong>, <strong>Oggi Forza Avinox 2027</strong> e <strong>Hacker 24</strong>. 13 novas imagens HD <code>960×600</code> WebP, <code>sitemap.xml</code> saltou de <code>64 → 86</code> URLs e <strong>IndexNow <code>HTTP 200</code> (86 URLs enviadas)</strong>.</div>
           </li>
@@ -1013,7 +1016,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'thebiker_metrics_dashboard_v18';
+      const STORAGE_KEY = 'thebiker_metrics_dashboard_v19';
 
       const DEFAULT_DATA = [
         {
@@ -1059,7 +1062,7 @@
           storeClicks: 6, sessions: 38, users: 32, orders: null, revenue: null,
           claritySessions: 23, deadClicks: 8.70, quickBacks: 21.74,
           articles: 36, catalogBikes: 33, lcpMs: 3100,
-          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 28/12: Dia 4/30 OK + 33 bikes no comparador (86 URLs sitemap, GSC/Bing/IndexNow HTTP 200, buffer 27+6, Vertex 3/5 incl. Dia 1/30).'
+          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 28/12: Dia 4/30 OK + Comparator Studio + 33 bikes + 10 duelos SEO (96 URLs sitemap, IndexNow HTTP 200, 0 erros Chrome, Vertex 3/5).'
         },
         {
           date: '2026-11-30',
@@ -1149,7 +1152,7 @@
           storeClicks: 1, sessions: 11, users: 9, orders: null, revenue: null,
           claritySessions: 8, deadClicks: 0, quickBacks: 12.50,
           articles: 36, catalogBikes: 33, lcpMs: 3100,
-          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 28/12: Dia 4/30 completo + 33 bikes verificadas (86 URLs sitemap, visual 0 erros, GSC/Bing/IndexNow HTTP 200, Vertex 3/5 incl. Dia 1/30).'
+          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 28/12: Dia 4/30 + Comparator Studio + 33 bikes + 10 duelos SEO (96 URLs sitemap, visual 0 erros, GSC/Bing/IndexNow HTTP 200, Vertex 3/5).'
         }
       ];
 
