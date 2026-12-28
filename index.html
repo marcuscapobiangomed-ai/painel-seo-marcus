@@ -852,11 +852,11 @@
         <p class="subtitle">Acompanhamento direto do plano de crescimento</p>
         <ul class="checklist">
           <li><span class="badge badge-up">Feito</span>
-            <div><strong>Dia 4/30 (28/12/2026) — 36º artigo no ar + IndexNow + aprendizado (GSC/Bing pendentes de Chrome remoto):</strong> publicado
-              <code>pneu-verao-chuva-largura-pressao-tubeless</code> (5 fotos HD oficiais 850–1024 px <code>InStock</code> sobre fundo branco limpo, <code>visualDecision 100/100</code>, 6 links internos <code>HTTP 200</code>, 8 links explícitos <code>thebikershop.com.br</code> com UTM padronizada / 31 links totais da loja na página). Deploy <code>52331472178</code> (<code>be752fcd</code>) verde (<code>build</code> 54s + <code>deploy</code> 19s + healthcheck OK), 7/7 WebP <code>HTTP 200</code>, <code>og:image</code> OK, <strong>IndexNow <code>HTTP 200</code> (64 URLs)</strong>, buffer com <strong>27 pautas + 6 reservas</strong>.<br>
-              <strong>Pendência operacional:</strong> inspeção visual via navegador + submissão manual no <strong>GSC</strong> e <strong>Bing URL Submission</strong> não executadas (Chrome DevTools remoto indisponível neste ambiente). Alerta: 10 bikes Scott com <code>portfolioVerifiedAt: 2026-12-20</code> passaram da janela de 7 dias no <code>build-public-catalog.js</code> e precisam de revalidação.<br>
+            <div><strong>Dia 4/30 (28/12/2026) — 36º artigo 100% concluído (GSC + Bing + visual + 11 bikes revalidadas):</strong> publicado
+              <code>pneu-verao-chuva-largura-pressao-tubeless</code> (5 fotos HD oficiais 850–1024 px <code>InStock</code> sobre fundo branco limpo, <code>visualDecision 100/100</code>, 6 links internos <code>HTTP 200</code>, 8 links explícitos <code>thebikershop.com.br</code> com UTM padronizada / 31 links totais da loja). Deploy <code>52331472178</code> (<code>be752fcd</code>) verde, inspeção visual no Chrome OK (hero <code>1600×900</code> + 4 inline <code>1200×750</code>, <strong>0 erros de console</strong>), <strong>IndexNow <code>HTTP 200</code> (64 URLs)</strong>, <strong>GSC: Indexação solicitada</strong>, <strong>Bing URL Submission: enviado</strong> (quota 99/100), buffer com <strong>27 pautas + 6 reservas</strong>.<br>
+              <strong>Revalidação do catálogo &amp; gate (28/12 — deploy <code>52335188253</code> / <code>848601a1</code>):</strong> <strong>11/11 bikes Scott 2026/2027</strong> revalidadas ao vivo (<code>HTTP 200</code>, preços idênticos: <code>8 InStock</code>, <code>3 OutOfStock</code> — Addict 50, Scale 910 e Scale 935), restaurando <code>api/products.json</code> de <code>1 → 11</code> bikes (próximo vencimento: <code>04/01/2027</code>). Também corrigido o falso positivo em <code>bot/src/validation/editorial-text-quality.js</code> (<code>readableText</code> agora ignora alvos de URLs markdown).<br>
               <strong>Checagem Google/Vertex (28/12, 5 prompts humanos):</strong> <strong>3/5 (60%)</strong> — <code>calculadora tamanho bike estrada</code> <strong>#1</strong>, <code>scott addict rc pro vs rc 20 di2 2026</code> blog + loja, e <strong><code>presente de natal para ciclista 2026</code> (Dia 1/30) agora indexado e citado!</strong><br>
-              <strong>Aprendizado do Dia 4:</strong> combinar match de slug no JSON-LD <code>mainEntity</code> + checagem de dimensões via <code>sharp</code> + consulta prévia ao <code>thebiker-media-catalog.json</code> evitou 4 ativos sub-HD/OutOfStock (ex.: GatorSkin <code>470×470</code> OutOfStock, Vittoria <code>380×285</code>) e garantiu <code>100/100</code> no gate visual. Também confirmamos que nomes de pasta de imagem não devem conter termos sem acento (como <code>pressao</code>), pois <code>readableText</code> em <code>editorial-text-quality.js</code> não remove URLs relativas de imagem markdown.</div>
+              <strong>Aprendizado do Dia 4:</strong> combinar match de slug no JSON-LD <code>mainEntity</code> + checagem de dimensões via <code>sharp</code> + consulta prévia ao <code>thebiker-media-catalog.json</code> evitou 4 ativos sub-HD/OutOfStock (ex.: GatorSkin <code>470×470</code> OutOfStock, Vittoria <code>380×285</code>) e garantiu <code>100/100</code> no gate visual.</div>
           </li>
           <li><span class="badge badge-up">Feito</span>
             <div><strong>Dia 2/30 (26/12/2026) — 34º artigo no ar + GSC/Bing/IndexNow + aprendizado:</strong> publicado
@@ -1010,7 +1010,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'thebiker_metrics_dashboard_v16';
+      const STORAGE_KEY = 'thebiker_metrics_dashboard_v17';
 
       const DEFAULT_DATA = [
         {
@@ -1056,7 +1056,7 @@
           storeClicks: 6, sessions: 38, users: 32, orders: null, revenue: null,
           claritySessions: 23, deadClicks: 8.70, quickBacks: 21.74,
           articles: 36, catalogBikes: 11, lcpMs: 3100,
-          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 28/12: Dia 4/30 OK (36 artigos, 64 URLs sitemap, IndexNow HTTP 200, buffer 27+6, Vertex 3/5 incl. Dia 1/30).'
+          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 28/12: Dia 4/30 OK (36 artigos, 64 URLs sitemap, GSC/Bing/IndexNow HTTP 200, 11 bikes revalidadas, buffer 27+6, Vertex 3/5 incl. Dia 1/30).'
         },
         {
           date: '2026-11-30',
@@ -1146,7 +1146,7 @@
           storeClicks: 1, sessions: 11, users: 9, orders: null, revenue: null,
           claritySessions: 8, deadClicks: 0, quickBacks: 12.50,
           articles: 36, catalogBikes: 11, lcpMs: 3100,
-          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 28/12: Dia 4/30 publicado (36 artigos, 64 URLs sitemap, IndexNow HTTP 200, Vertex 3/5 incl. Dia 1/30; GSC/Bing pendentes).'
+          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 28/12: Dia 4/30 completo (36 artigos, 64 URLs sitemap, visual 0 erros, GSC/Bing/IndexNow HTTP 200, 11/11 bikes revalidadas, Vertex 3/5 incl. Dia 1/30).'
         }
       ];
 
