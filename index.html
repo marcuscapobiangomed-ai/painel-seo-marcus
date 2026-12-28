@@ -691,7 +691,7 @@
 
     <section class="panel" style="margin-bottom:24px;" aria-label="Auditoria Técnica OpenSEO e Metas 30 dias">
       <h2>Auditoria Técnica OpenSEO 100/100 (26/12/2026) &amp; Metas 30 dias</h2>
-      <p class="subtitle">Re-auditoria ao vivo nas <strong>58 URLs</strong> do <code>sitemap.xml</code> após deploy <code>51946223750</code> (<code>9931ed49</code>): <strong>0 críticos, 0 alertas e 0 avisos</strong> (de 59 → 13 → <strong>0</strong>). Com o Dia 4/30 (<code>be752fcd</code>), o sitemap avançou para <strong>64 URLs</strong>.</p>
+      <p class="subtitle">Re-auditoria ao vivo nas <strong>58 URLs</strong> do <code>sitemap.xml</code> após deploy <code>51946223750</code> (<code>9931ed49</code>): <strong>0 críticos, 0 alertas e 0 avisos</strong> (de 59 → 13 → <strong>0</strong>). Com o Dia 4/30 (<code>be752fcd</code>) e a expansão do comparador para <strong>33 bikes verificadas</strong> (<code>5e660c53</code>), o sitemap avançou para <strong>86 URLs</strong>.</p>
       <div class="kpi-grid" style="margin-bottom:18px;">
         <div class="kpi-card">
           <div class="kpi-label">Score Técnico OpenSEO</div>
@@ -852,6 +852,9 @@
         <p class="subtitle">Acompanhamento direto do plano de crescimento</p>
         <ul class="checklist">
           <li><span class="badge badge-up">Feito</span>
+            <div><strong>Comparador &amp; Catálogo expandidos para 33 bikes verificadas (28/12 — deploy <code>52337200858</code> / <code>5e660c53</code>):</strong> de <code>11 → 33</code> bicicletas completas no comparador, <code>api/products.json</code> e <code>/bikes/</code> (<strong>100% das 31 bicicletas completas <code>InStock</code></strong> da loja em Scott, Oggi e TSW + 2 modelos 2026 em acompanhamento), incluindo <strong>Foil RC 10/20 2027</strong>, <strong>Spark RC World Cup Evo / Team Issue / Comp 2027</strong>, <strong>Scale 20/60 2027</strong>, <strong>Plasma RC Pro 2027</strong>, <strong>Speedster Gravel 30</strong>, <strong>Strike eRIDE 920 Evo</strong>, <strong>Oggi Forza Avinox 2027</strong> e <strong>Hacker 24</strong>. 13 novas imagens HD <code>960×600</code> WebP, <code>sitemap.xml</code> saltou de <code>64 → 86</code> URLs e <strong>IndexNow <code>HTTP 200</code> (86 URLs enviadas)</strong>.</div>
+          </li>
+          <li><span class="badge badge-up">Feito</span>
             <div><strong>Dia 4/30 (28/12/2026) — 36º artigo 100% concluído (GSC + Bing + visual + 11 bikes revalidadas):</strong> publicado
               <code>pneu-verao-chuva-largura-pressao-tubeless</code> (5 fotos HD oficiais 850–1024 px <code>InStock</code> sobre fundo branco limpo, <code>visualDecision 100/100</code>, 6 links internos <code>HTTP 200</code>, 8 links explícitos <code>thebikershop.com.br</code> com UTM padronizada / 31 links totais da loja). Deploy <code>52331472178</code> (<code>be752fcd</code>) verde, inspeção visual no Chrome OK (hero <code>1600×900</code> + 4 inline <code>1200×750</code>, <strong>0 erros de console</strong>), <strong>IndexNow <code>HTTP 200</code> (64 URLs)</strong>, <strong>GSC: Indexação solicitada</strong>, <strong>Bing URL Submission: enviado</strong> (quota 99/100), buffer com <strong>27 pautas + 6 reservas</strong>.<br>
               <strong>Revalidação do catálogo &amp; gate (28/12 — deploy <code>52335188253</code> / <code>848601a1</code>):</strong> <strong>11/11 bikes Scott 2026/2027</strong> revalidadas ao vivo (<code>HTTP 200</code>, preços idênticos: <code>8 InStock</code>, <code>3 OutOfStock</code> — Addict 50, Scale 910 e Scale 935), restaurando <code>api/products.json</code> de <code>1 → 11</code> bikes (próximo vencimento: <code>04/01/2027</code>). Também corrigido o falso positivo em <code>bot/src/validation/editorial-text-quality.js</code> (<code>readableText</code> agora ignora alvos de URLs markdown).<br>
@@ -994,7 +997,7 @@
           <div class="field"><label for="fArticles">Artigos publicados</label><input type="number" id="fArticles"
               min="0" value="36"></div>
           <div class="field"><label for="fCatalogBikes">Bikes na vitrine</label><input type="number" id="fCatalogBikes"
-              min="0" value="11"></div>
+              min="0" value="33"></div>
           <div class="field"><label for="fLcpMs">Tempo de abertura (ms)</label><input type="number" id="fLcpMs" min="0"
               value="796"></div>
           <div class="field full"><label for="fNotes">Resumo curto</label><textarea id="fNotes" rows="2"></textarea>
@@ -1010,7 +1013,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'thebiker_metrics_dashboard_v17';
+      const STORAGE_KEY = 'thebiker_metrics_dashboard_v18';
 
       const DEFAULT_DATA = [
         {
@@ -1055,8 +1058,8 @@
           bingClicks: 4, bingImp: 156, aiCitations: 41, aiReferrals: 2, aiSov: 60,
           storeClicks: 6, sessions: 38, users: 32, orders: null, revenue: null,
           claritySessions: 23, deadClicks: 8.70, quickBacks: 21.74,
-          articles: 36, catalogBikes: 11, lcpMs: 3100,
-          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 28/12: Dia 4/30 OK (36 artigos, 64 URLs sitemap, GSC/Bing/IndexNow HTTP 200, 11 bikes revalidadas, buffer 27+6, Vertex 3/5 incl. Dia 1/30).'
+          articles: 36, catalogBikes: 33, lcpMs: 3100,
+          notes: 'OpenSEO 25/12: 54 indexadas, sitemap OK, 41 citações IA Bing (8 págs), Perplexity 6/8 (4× #1), Vertex 6/10, 57/57 URLs 200 (TTFB 221 ms); LCP 3,1 s = amostra 1 PV Clarity (ref. ant. 796 ms). 28/12: Dia 4/30 OK + 33 bikes no comparador (86 URLs sitemap, GSC/Bing/IndexNow HTTP 200, buffer 27+6, Vertex 3/5 incl. Dia 1/30).'
         },
         {
           date: '2026-11-30',
@@ -1100,8 +1103,8 @@
           bingClicks: 4, bingImp: 156, aiCitations: 41, aiReferrals: 0, aiSov: 60,
           storeClicks: 2, sessions: 18, users: 15, orders: null, revenue: null,
           claritySessions: 23, deadClicks: 8.70, quickBacks: 21.74,
-          articles: 36, catalogBikes: 11, lcpMs: 3100,
-          notes: '28d até 24/12 (Bing/IA janela 3M); 18 sessões GA4 (72,2% orgânico), 54 indexadas, 41 citações IA Bing; LCP 3,1 s = amostra 1 PV Clarity. 28/12: Dia 4/30 publicado (36 artigos, 64 URLs sitemap).'
+          articles: 36, catalogBikes: 33, lcpMs: 3100,
+          notes: '28d até 24/12 (Bing/IA janela 3M); 18 sessões GA4 (72,2% orgânico), 54 indexadas, 41 citações IA Bing; LCP 3,1 s = amostra 1 PV Clarity. 28/12: Dia 4/30 + 33 bikes verificadas no comparador (86 URLs sitemap).'
         },
         {
           date: '2026-12-13',
@@ -1145,8 +1148,8 @@
           bingClicks: 4, bingImp: 156, aiCitations: 41, aiReferrals: 0, aiSov: 60,
           storeClicks: 1, sessions: 11, users: 9, orders: null, revenue: null,
           claritySessions: 8, deadClicks: 0, quickBacks: 12.50,
-          articles: 36, catalogBikes: 11, lcpMs: 3100,
-          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 28/12: Dia 4/30 completo (36 artigos, 64 URLs sitemap, visual 0 erros, GSC/Bing/IndexNow HTTP 200, 11/11 bikes revalidadas, Vertex 3/5 incl. Dia 1/30).'
+          articles: 36, catalogBikes: 33, lcpMs: 3100,
+          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 28/12: Dia 4/30 completo + 33 bikes verificadas (86 URLs sitemap, visual 0 erros, GSC/Bing/IndexNow HTTP 200, Vertex 3/5 incl. Dia 1/30).'
         }
       ];
 
