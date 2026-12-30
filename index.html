@@ -852,9 +852,9 @@
         <p class="subtitle">Acompanhamento direto do plano de crescimento</p>
         <ul class="checklist">
           <li><span class="badge badge-up">Feito</span>
-            <div><strong>Dia 5/30 (29/12/2026) — 37º artigo no ar + IndexNow + IA 5/5 + aprendizado:</strong> publicado
-              <code>retrospectiva-thebiker-2026-mais-lidos</code> (hero <code>Scott Addict Gravel 30 2026</code> 800×800 + 4 inline HD 1200×750 <code>InStock</code> sobre fundo branco limpo, <code>visualDecision 100/100</code>, <strong>19 links internos / 17 únicos</strong>, <strong>11 links explícitos <code>thebikershop.com.br</code> com UTM padronizada</strong> + 5 automáticos). Deploy <code>52616085324</code> (<code>d9680193</code>) verde, <code>sitemap.xml</code> com <strong>97 URLs</strong>, <strong>IndexNow <code>HTTP 200</code> (97 URLs)</strong>, buffer com <strong>26 pautas + 6 reservas</strong>. <em>Pendente manual (Chrome remote debugging indisponível):</em> solicitar indexação no GSC e enviar URL no Bing URL Submission.<br>
-              <strong>Checagem Google/Vertex (29/12, 5 prompts humanos):</strong> <strong>5/5 (100%)</strong> — <code>calculadora tamanho bike estrada</code> <strong>#1</strong>, <code>scott addict rc pro vs rc 20 di2 2026</code> blog + loja, <code>presente de natal para ciclista 2026</code> (Dia 1/30), <strong><code>pneu para verao e chuvas largura pressao tubeless</code> (Dia 4/30) já em <code>#1</code></strong> e <code>comparador de bicicletas scott thebiker</code> (3 págs do blog + loja).<br>
+            <div><strong>Dia 5/30 (29–30/12/2026) — 37º artigo no ar + visual OK + GSC + IndexNow + aprendizado:</strong> publicado
+              <code>retrospectiva-thebiker-2026-mais-lidos</code> (hero <code>Scott Addict Gravel 30 2026</code> <code>1600×900</code> + 4 inline HD <code>1200×750</code> <code>InStock</code> sobre fundo branco puro <code>[255,255,255]</code>, <code>visualDecision 100/100</code>, <strong>19 links internos / 17 únicos</strong>, <strong>11 links explícitos <code>thebikershop.com.br</code> com UTM padronizada</strong> + 5 automáticos). Deploy <code>52616085324</code> (<code>d9680193</code>) verde, <code>sitemap.xml</code> com <strong>97 URLs</strong>, <strong>IndexNow <code>HTTP 200</code> (97 URLs)</strong>, <strong>Chrome live QA OK</strong> (<code>14/14</code> imagens carregadas, <strong>0 erros console</strong>, <code>0/33</code> requests falhados, <code>44/44</code> links em <code>#990000</code>), <strong>GSC: <code>Indexação solicitada</code></strong> (30/12), buffer com <strong>26 pautas + 6 reservas</strong>. <em>Pendente manual (login necessário):</em> enviar URL no Bing URL Submission.<br>
+              <strong>Checagem Google/Vertex (30/12, 5 prompts humanos):</strong> <strong>4/5 (80%)</strong> em prompts consolidados (<code>5/5</code> domínio <code>blog.thebiker.com.br</code>) — <code>calculadora tamanho bike estrada</code> <strong>#1</strong>, <code>scott addict rc pro vs rc 20 di2 2026</code> blog, <code>pneu para verao e chuvas</code> (Dia 4/30) <strong>#1</strong>, e <code>retrospectiva thebiker 2026 mais lidos</code> citando 2 páginas do blog enquanto o Dia 5 entra na fila do GSC (<code>presente de natal</code> fora do top 10 nesta rodada; em 29/12 foi <code>5/5</code>).<br>
               <strong>Aprendizado do Dia 5:</strong> checar a distância de Hamming do <code>perceptualHash</code> contra todos os manifests <em>antes</em> de renderizar os ativos evitou falha de deduplicação (a <code>Spark RC Team Issue 2026</code> colidiu com <code>sag-spark-rc-ajuste-preciso</code>, distância <code>1 ≤ 3</code>; a <code>Addict Gravel 30 2026</code> manteve distância <code>14</code>). Além disso, confirmamos que <code>sinalizador-traseiro-radar-garmin-varia-rtl515</code> ainda entrega <code>600×600 px</code> via <code>-1024-1024.webp</code>, por isso ficou apenas na tabela/texto sem imagem inline sub-HD.</div>
           </li>
           <li><span class="badge badge-up">Feito</span>
@@ -1022,7 +1022,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'thebiker_metrics_dashboard_v20';
+      const STORAGE_KEY = 'thebiker_metrics_dashboard_v21';
 
       const DEFAULT_DATA = [
         {
@@ -1158,7 +1158,7 @@
           storeClicks: 1, sessions: 11, users: 9, orders: null, revenue: null,
           claritySessions: 8, deadClicks: 0, quickBacks: 12.50,
           articles: 37, catalogBikes: 33, lcpMs: 3100,
-          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 29/12: Dia 5/30 publicado (37 artigos, 97 URLs sitemap, IndexNow HTTP 200, buffer 26+6, Vertex 5/5 incl. Dia 4/30 #1; GSC/Bing manuais pendentes).'
+          notes: 'Semana 18–24/12 (Bing/IA 3M; store_click=1 obtido por Δ 28d/90d; LCP 3,1 s = amostra 1 PV Clarity 30d). 57/57 URLs 200, link 404 e Addict RC Pro 2027 corrigidos. 30/12: Dia 5/30 OK (37 artigos, 97 URLs, visual Chrome 0 erros, GSC Indexação solicitada, IndexNow HTTP 200, buffer 26+6, Vertex 5/5 domínio / 4/5 exato; Bing login pendente).'
         }
       ];
 
